@@ -17,6 +17,7 @@ export function registerListConnections(server: McpServer, pools: Pools) {
         access: c.access,
         max_rows: c.maxRows,
         timeout_seconds: c.timeoutSeconds,
+        ...(c.defaultSchema ? { default_schema: c.defaultSchema } : {}),
       }));
       return {
         content: [

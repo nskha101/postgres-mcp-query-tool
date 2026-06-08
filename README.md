@@ -45,6 +45,7 @@ Each connection takes:
 | `access` | yes | `"read_only"` or `"read_write"`. |
 | `max_rows` | no | Hard cap on returned rows. Default `1000`. |
 | `timeout_seconds` | no | Per-query timeout. Default `30`. |
+| `default_schema` | no | Schema (or comma-separated list) set as the `search_path` for every query, so unqualified table names resolve without a prefix — e.g. `"public"`. Each name must be a plain SQL identifier. |
 
 Example (`config.example.json`):
 
@@ -61,7 +62,8 @@ Example (`config.example.json`):
       "url_env": "PROD_DB_URL",
       "access": "read_only",
       "max_rows": 1000,
-      "timeout_seconds": 30
+      "timeout_seconds": 30,
+      "default_schema": "public"
     }
   }
 }

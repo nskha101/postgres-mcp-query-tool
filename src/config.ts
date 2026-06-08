@@ -8,6 +8,24 @@ const ConnectionSchema = z
     access: z.enum(["read_only", "read_write"]),
     max_rows: z.number().int().positive().default(1000),
     timeout_seconds: z.number().int().positive().default(30),
+    // Optional schema (or comma-separated list of schemas) to set as the
+    // search_path for every query on this connection, so unqualified table
+    // names resolve without a schema prefix. Each name must be a plain SQL
+    // identifier.
+    default_schema: z
+      .string()
+      .min(1)
+      .refine(
+        (s) =>
+          s
+            .split(",")
+            .every((n) => /^[A-Za-z_][A-Za-z0-9_$]*$/.test(n.trim())),
+        {
+          message:
+            "default_schema must be a schema name or comma-separated list of plain identifiers.",
+        },
+      )
+      .optional(),
   })
   .refine((c) => Boolean(c.url) !== Boolean(c.url_env), {
     message: "Each connection must set exactly one of `url` or `url_env`.",
@@ -28,6 +46,7 @@ export interface ResolvedConnection {
   access: Access;
   maxRows: number;
   timeoutSeconds: number;
+  defaultSchema?: string;
 }
 
 export interface ResolvedConfig {
@@ -86,6 +105,7 @@ export function parseConfig(raw: string, source = "inline config"): ResolvedConf
       access: conn.access,
       maxRows: conn.max_rows,
       timeoutSeconds: conn.timeout_seconds,
+      defaultSchema: conn.default_schema,
     });
   }
 

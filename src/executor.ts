@@ -72,6 +72,16 @@ export async function runQuery(opts: RunOptions): Promise<ReadResult | WriteResu
     await client.query(beginSql);
     await client.query(`SET LOCAL statement_timeout = ${stmtTimeoutMs}`);
 
+    if (conn.defaultSchema) {
+      // Names are validated as plain identifiers at config-load time; quote
+      // each so reserved words / case are preserved.
+      const searchPath = conn.defaultSchema
+        .split(",")
+        .map((n) => `"${n.trim()}"`)
+        .join(", ");
+      await client.query(`SET LOCAL search_path TO ${searchPath}`);
+    }
+
     const pidRes = await client.query<{ pid: number }>(
       "SELECT pg_backend_pid() AS pid",
     );

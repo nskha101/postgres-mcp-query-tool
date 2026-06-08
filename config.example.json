@@ -10,7 +10,8 @@
       "url_env": "PROD_DB_URL",
       "access": "read_only",
       "max_rows": 1000,
-      "timeout_seconds": 30
+      "timeout_seconds": 30,
+      "default_schema": "public"
     }
   }
 }
