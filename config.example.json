@@ -1,0 +1,16 @@
+{
+  "connections": {
+    "local": {
+      "url": "postgres://postgres:postgres@localhost:5432/postgres",
+      "access": "read_write",
+      "max_rows": 10000,
+      "timeout_seconds": 30
+    },
+    "prod": {
+      "url_env": "PROD_DB_URL",
+      "access": "read_only",
+      "max_rows": 1000,
+      "timeout_seconds": 30
+    }
+  }
+}

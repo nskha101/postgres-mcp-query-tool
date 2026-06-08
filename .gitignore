@@ -1,0 +1,8 @@
+node_modules/
+dist/
+
+# Local config may contain real connection strings / credentials — never commit it.
+config.json
+
+*.log
+.DS_Store
